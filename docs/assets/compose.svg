@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="30" viewBox="0 0 141 30" role="img" aria-label="Docker Compose">
+  <rect width="141" height="30" rx="15" fill="#e0ebff"/>
+  <circle cx="15" cy="15" r="4" fill="#2455e8"/>
+  <text x="76.5" y="19.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#193771">Docker Compose</text>
+</svg>

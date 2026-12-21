@@ -1,0 +1,98 @@
+name: uno
+x-restricted: &restricted
+  init: true
+  read_only: true
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uno
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run ./bin/uno init}
+      UNO_DB_PASSWORD: ${UNO_DB_PASSWORD:?Run ./bin/uno init}
+    volumes:
+      - uno-data:/var/lib/postgresql/data
+      - ./deploy/bootstrap.sh:/docker-entrypoint-initdb.d/01-uno.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "uno"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  runtime:
+    <<: *restricted
+    build: ./runtime
+    environment:
+      UNO_RUNTIME_HOST: 0.0.0.0
+      UNO_SERVICE_TOKEN: ${UNO_SERVICE_TOKEN:?Run ./bin/uno init}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OPENAI_PROJECT_ID: ${OPENAI_PROJECT_ID:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      UNO_ANSWER_MODE: ${UNO_ANSWER_MODE:-rank}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8787/readyz').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  app:
+    <<: *restricted
+    build:
+      context: .
+      dockerfile: deploy/app.Dockerfile
+    depends_on:
+      db: {condition: service_healthy}
+      runtime: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${UNO_PORT:-4180}:4180"
+    environment:
+      UNO_HOST: 0.0.0.0
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Run ./bin/uno init}
+      UNO_SETUP_TOKEN: ${UNO_SETUP_TOKEN:?Run ./bin/uno init}
+      UNO_SESSION_KEY: ${UNO_SESSION_KEY:?Run ./bin/uno init}
+      UNO_SERVICE_TOKEN: ${UNO_SERVICE_TOKEN:?Run ./bin/uno init}
+      UNO_OLLAMA_ENABLED: "${OLLAMA_BASE_URL:+${OLLAMA_MODEL:+1}}"
+      UNO_MODEL_ENABLED: "${OPENAI_API_KEY:+${OPENAI_MODEL:+1}}"
+      UNO_ANSWER_MODE: ${UNO_ANSWER_MODE:-rank}
+      UNO_RUNTIME_URL: http://runtime:8787
+      DATABASE_URL: postgresql://uno_app:${UNO_DB_PASSWORD:?Run ./bin/uno init}@db:5432/uno
+      UNO_TRUST_PROXY: "${UNO_TRUST_PROXY:-0}"
+      UNO_HOURLY_LIMIT: "${UNO_HOURLY_LIMIT:-120}"
+      SHOPIFY_STORES_JSON: ${SHOPIFY_STORES_JSON:-}
+      SHOPIFY_CART_ENABLED: ${SHOPIFY_CART_ENABLED:-0}
+      SHOPIFY_ORDER_READ_TOKEN: ${SHOPIFY_ORDER_READ_TOKEN:-}
+      SHOPIFY_ORDER_MAIL_URL: ${SHOPIFY_ORDER_MAIL_URL:-}
+      SHOPIFY_ORDER_MAIL_TOKEN: ${SHOPIFY_ORDER_MAIL_TOKEN:-}
+      WHATSAPP_BINDINGS: ${WHATSAPP_BINDINGS:-}
+      WHATSAPP_TEAM_ENABLED: ${WHATSAPP_TEAM_ENABLED:-0}
+      UNO_ALERT_WORKSPACE: ${UNO_ALERT_WORKSPACE:-}
+      UNO_ALERT_URL: ${UNO_ALERT_URL:-}
+      UNO_ALERT_SECRET: ${UNO_ALERT_SECRET:-}
+      UNO_OIDC_ISSUER: ${UNO_OIDC_ISSUER:-}
+      UNO_OIDC_CLIENT_ID: ${UNO_OIDC_CLIENT_ID:-}
+      UNO_OIDC_CLIENT_SECRET: ${UNO_OIDC_CLIENT_SECRET:-}
+      UNO_SMTP_HOST: ${UNO_SMTP_HOST:-}
+      UNO_SMTP_PORT: ${UNO_SMTP_PORT:-465}
+      UNO_SMTP_USER: ${UNO_SMTP_USER:-}
+      UNO_SMTP_PASSWORD: ${UNO_SMTP_PASSWORD:-}
+      UNO_SMTP_FROM: ${UNO_SMTP_FROM:-}
+      SHOPIFY_STORE_DOMAIN: ${SHOPIFY_STORE_DOMAIN:-}
+      SHOPIFY_STOREFRONT_PRIVATE_TOKEN: ${SHOPIFY_STOREFRONT_PRIVATE_TOKEN:-}
+      SHOPIFY_API_VERSION: ${SHOPIFY_API_VERSION:-2026-07}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_BUSINESS_ACCOUNT_ID: ${WHATSAPP_BUSINESS_ACCOUNT_ID:-}
+      WHATSAPP_GRAPH_VERSION: ${WHATSAPP_GRAPH_VERSION:-v25.0}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4180/readyz').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+volumes:
+  uno-data:

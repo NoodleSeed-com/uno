@@ -1,0 +1,61 @@
+.review-tools,
+.review-flags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block: 12px;
+}
+.review-tools .btn {
+	min-height: 44px;
+	white-space: normal;
+}
+.my-note {
+	border: 1px solid var(--boundary);
+	border-radius: var(--radius-card);
+	padding: 16px;
+	margin-block: 12px;
+}
+.my-note p,
+.review-original p {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+#conversation-form {
+	display: grid;
+	gap: 10px;
+	min-width: 0;
+}
+#conversation-form footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+#conversation-form .btn {
+	white-space: normal;
+	min-height: 44px;
+}
+.replace-field {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+.replace-field input {
+	flex: 0 0 20px;
+	width: 20px;
+	height: 20px;
+}
+.conversation-filters:has(#review-filter) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: end;
+}
+@container (max-width: 480px) {
+	.conversation-filters:has(#review-filter) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 620px) {
+	.conversation-filters:has(#review-filter) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@uno-local/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.0.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test test/*.test.ts src/connectors/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nodemailer": "10.6.7",
+    "oauth4webapi": "3.8.9",
+    "parse5": "8.0.1",
+    "pdfjs-dist": "6.3.289",
+    "pg": "8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.20.0",
+    "typescript": "7.0.2"
+  }
+}

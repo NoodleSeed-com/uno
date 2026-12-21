@@ -1,0 +1,63 @@
+@font-face {
+	font-family: Geist;
+	src: url("/assets/GeistSans.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+:root {
+	color-scheme: light;
+	font:
+		400 16px / 1.55 Geist,
+		system-ui,
+		sans-serif;
+	color: #0d0d0d;
+	background: white;
+	--uno-page-background: transparent;
+}
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background:
+		radial-gradient(ellipse 67% 71% at 10% -19%, #ffe3b3, transparent),
+		radial-gradient(ellipse 68% 62% at 96% -16%, #ffb6c991, transparent),
+		linear-gradient(#fffaf5 0%, white 62%);
+}
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	background: url("/assets/Grain.png") repeat;
+	opacity: 0.029;
+	pointer-events: none;
+}
+#opening {
+	min-height: 100dvh;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	text-align: center;
+	padding: 24px;
+	box-sizing: border-box;
+	overflow-wrap: anywhere;
+}
+#opening p {
+	max-width: 36ch;
+}
+#opening a {
+	padding: 12px 20px;
+	border-radius: 999px;
+	background: #0d0d0d;
+	color: white;
+	font-weight: 500;
+	text-decoration: none;
+}
+#opening a:focus-visible {
+	outline: 3px solid #173cc4;
+	outline-offset: 3px;
+}
+@media (scripting: none) {
+	#opening p {
+		display: none;
+	}
+}

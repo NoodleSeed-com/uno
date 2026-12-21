@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="30" viewBox="0 0 128 30" role="img" aria-label="PostgreSQL 17">
+  <rect width="128" height="30" rx="15" fill="#f1effe"/>
+  <circle cx="15" cy="15" r="4" fill="#7557db"/>
+  <text x="70" y="19.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#382782">PostgreSQL 17</text>
+</svg>

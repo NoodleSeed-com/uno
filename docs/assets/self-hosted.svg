@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="30" viewBox="0 0 161 30" role="img" aria-label="Self-hosted preview">
+  <rect width="161" height="30" rx="15" fill="#ffe1e8"/>
+  <circle cx="15" cy="15" r="4" fill="#df255d"/>
+  <text x="86.5" y="19.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#84113a">Self-hosted preview</text>
+</svg>

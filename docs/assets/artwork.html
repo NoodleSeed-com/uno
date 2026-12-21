@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Uno · Documentation artwork</title>
+<link rel="stylesheet" href="../../app/public/tokens.css">
+<style>
+@font-face{font-family:Geist;src:url('../../app/public/assets/GeistSans.woff2');font-weight:100 900}
+*{box-sizing:border-box}body{font-family:Geist,sans-serif;margin:0;color:#0d0d0d}
+main{width:1120px;position:relative;overflow:hidden;border-radius:34px;isolation:isolate}
+#cover{height:425px;background:radial-gradient(ellipse 81% 100% at 8% 82%,#9a1242 0%,#df184e 42%,transparent 76%),radial-gradient(ellipse 85% 130% at 103% 102%,#ffe3b3 8%,#ff9153 47%,transparent 72%),linear-gradient(150deg,#ff8246,#ffb6c9 49%,#f44867);color:white}
+#cover:before,.card .avatar:after{content:'';position:absolute;inset:0;background:url('../../app/public/assets/Grain.png');mix-blend-mode:overlay;opacity:.28;z-index:-1}
+#cover:after{content:'';position:absolute;inset:-100% -55%;transform:rotate(36deg);background:repeating-radial-gradient(ellipse 25% 49% at 56% 40%,transparent 0 34px,#fff3 35px 36px,transparent 37px 65px);z-index:-1}
+#cover .brand{position:absolute;top:51px;left:64px;width:161px;filter:invert(1)}
+h1{position:absolute;top:104px;left:52px;font-size:194px;line-height:.98;letter-spacing:-.093em;font-weight:570;margin:0}
+#cover .caption{position:absolute;left:65px;bottom:52px;font-size:29px;font-weight:500;letter-spacing:-.04em;color:white}
+.card{position:absolute;border-radius:27px;box-shadow:0 21px 60px #7d224029,0 2px 15px #761f2c12;padding:25px 28px;line-height:1.37;font-size:23px;letter-spacing:-.025em;color:#0d0d0d;background:white}
+.ask{top:61px;right:62px;transform:rotate(3deg);font-size:23px;padding:21px 26px;border-bottom-right-radius:6px}
+.response{width:410px;top:156px;right:135px;transform:rotate(-3deg);border-bottom-left-radius:6px}
+.card header{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:620;letter-spacing:-.02em;margin-bottom:16px}
+.avatar{position:relative;isolation:isolate;width:31px;height:31px;border-radius:50%;background:radial-gradient(ellipse at 75% 10%,#ffe3b3 3%,#ff9153 44%,#ed285d 72%);overflow:hidden}
+.card footer{display:flex;align-items:center;gap:7px;color:#585858;font-size:17px;margin-top:18px}
+.dot{display:inline-block;border-radius:50%;width:9px;height:9px;background:#00875D}
+#map{background:#f8f8f8;height:425px;padding:37px 45px 34px;color:#0d0d0d}
+#map h2{font-size:34px;letter-spacing:-.045em;font-weight:570;margin:0}
+#map .note{font-size:19px;font-weight:460;position:absolute;top:49px;right:48px;color:#666}
+.strip{position:relative;border-radius:24px;display:flex;align-items:center;justify-content:space-between;margin-top:33px}
+.block{width:270px;background:#fff;border:1.5px solid #dfdfdf;border-radius:21px;padding:21px;min-height:121px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.block b{font-weight:570;font-size:26px;letter-spacing:-.04em}
+.block span{font-size:18px;line-height:1.34;color:#454545;letter-spacing:-.012em}
+.mid{position:absolute;left:344px;top:0;width:342px;height:277px;background:white;border:1.5px solid #dfdfdf;border-radius:26px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mid .block{width:100%;border:none;flex:1;padding:17px 22px;min-height:0}
+.mid .block:first-child{background:#ffe1e8}
+.mid .block:nth-child(2){background:#ffe7c5}
+.pair{display:flex;flex-direction:column;gap:23px}
+.pair .block{position:relative;min-height:127px}
+.pair .block:after{content:'';width:75px;height:2px;position:absolute;right:-76px;top:62px;background:repeating-linear-gradient(to right,#777 0 6px,transparent 6px 10px)}
+.pair.last .block:after{left:-76px}
+#journey{display:flex;align-items:center;justify-content:space-between;height:127px;background:#fff;padding:0 31px;gap:0;border:2px solid #ececec}
+#journey div{display:flex;align-items:center;gap:11px}
+#journey b{font-size:22px;font-weight:540;letter-spacing:-.026em}
+#journey i{background:#ffe1e8;color:#941444;font-weight:550;font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px}
+#journey div:nth-child(3) i{background:#ffe7c5;color:#713b01}
+#journey div:nth-child(5) i{background:#d5e4ff;color:#152e75}
+#journey div:nth-child(7) i{background:#b8f5d9;color:#063c2b}
+#journey em{color:#aaa;font:400 28px Geist}
+.pair .block:nth-child(2):after{width:37px;right:-38px}
+.pair.last .block:nth-child(2):after{left:-38px}
+.pair .block:nth-child(2):before{content:'';position:absolute;top:-88px;right:-39px;width:1.5px;height:151px;background:#909090}
+.pair.last .block:nth-child(2):before{left:-39px}
+.mid:after{content:'';position:absolute;left:50%;height:12px;width:2px;top:calc(50% - 6px);background:#8b8b8b}
+</style><body>
+<main id="cover"><img class="brand" src="../../app/public/assets/noodle-seed-black.svg" alt="Noodle Seed"><h1>Uno</h1><div class="caption">A self-hosted edition of Duo.</div>
+<div class="card ask">What should I bring to class?</div>
+<div class="card response"><header><span class="avatar"></span>Willow Studio</header>Just bring an apron and a little curiosity. We provide the clay, tools and glazes.<footer><i class="dot"></i>From the studio FAQ</footer></div>
+</main>
+<main id="map"><h2>One installation, two services</h2><div class="note">WhatsApp and Shopify are optional.</div>
+<div class="strip"><div class="pair"><div class="block"><b>Website</b><span>Widget and visitor<br>consent</span></div><div class="block"><b>WhatsApp</b><span>Incoming messages and<br>team replies</span></div></div>
+<div class="mid"><div class="block"><b>Uno app</b><span>Access, releases and tools</span></div><div class="block"><b>Uno Runtime</b><span>Question and source matching</span></div></div>
+<div class="pair last"><div class="block"><b>Shopify</b><span>Catalog, cart and<br>verified order lookup</span></div><div class="block"><b>PostgreSQL</b><span>Drafts, published versions<br>and delivery records</span></div></div>
+</div></main>
+<main id="journey"><div><i>1</i><b>Write a draft</b></div><em>→</em><div><i>2</i><b>Test privately</b></div><em>→</em><div><i>3</i><b>Review the version</b></div><em>→</em><div><i>4</i><b>Publish</b></div></main></body></html>

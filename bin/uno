@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+case "${1:-}" in
+  init)
+    if test -e .env; then echo 'An installation already exists. Preserve .env and run ./bin/uno doctor.'; exit 1; fi
+    command -v openssl >/dev/null || { echo 'Install OpenSSL to generate local keys.' >&2; exit 1; }
+    (set -C; while IFS= read -r line || test -n "$line"; do
+      case "$line" in
+        UNO_SETUP_TOKEN=|UNO_SESSION_KEY=|UNO_SERVICE_TOKEN=|UNO_DB_PASSWORD=|POSTGRES_PASSWORD=)
+          value=$(openssl rand -hex 32); printf '%s%s\n' "$line" "$value" ;;
+        *) printf '%s\n' "$line" ;;
+      esac
+    done < .env.example > .env)
+    echo 'Saved local secrets to .env. Keep this file private and back it up.'
+    echo 'Start with docker compose up -d --build --wait. Then open this private owner setup link.'
+    printf '%s/#setup=%s\n' "$(sed -n 's/^PUBLIC_ORIGIN=//p' .env)" "$(sed -n 's/^UNO_SETUP_TOKEN=//p' .env)" ;;
+  doctor)
+    docker compose config --quiet
+    docker compose ps
+    docker compose exec -T app node -e 'fetch("http://127.0.0.1:4180/readyz").then(r=>{if(!r.ok)process.exit(1);console.log("App, database and Runtime are ready.")})'
+    ;;
+  backup)
+    mkdir -p .uno
+    name=".uno/uno-$(date -u +%Y%m%d-%H%M%S).dump"
+    docker compose exec -T db pg_dump -U postgres -d uno --format=custom > "$name.part"
+    mv "$name.part" "$name"
+    printf 'Saved %s. Store the matching .env separately and securely.\n' "$name" ;;
+  *) printf 'Usage: ./bin/uno {init|doctor|backup}\n' >&2; exit 2 ;;
+esac

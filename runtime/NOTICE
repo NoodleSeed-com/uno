@@ -1,0 +1,12 @@
+Uno Runtime
+
+Uno Runtime uses the Noodle Seed tokenizer and passage selection code.
+The passage selector imports from TypeScript directly and uses a local excerpt bound.
+The lexical ranking, embed bootstrap and protocol handling are adapted for this distribution.
+
+Original attribution for the tokenizer and passage selection code
+
+Noodle Seed / Noodle Borg
+Copyright 2026 TheNoodleSeed Corporation
+
+This product includes software developed by Noodle Seed contributors.

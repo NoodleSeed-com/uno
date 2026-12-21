@@ -1,0 +1,38 @@
+# Replace the hostname and the documentation-only operator IP before use.
+# Run Caddy on the VM host. Only Caddy should forward requests to Uno.
+(uno_app) {
+	reverse_proxy 127.0.0.1:4180 {
+		header_up X-Real-IP {remote_host}
+		transport http {
+			response_header_timeout 90s
+		}
+	}
+}
+
+uno.example.com {
+	@operators remote_ip 192.0.2.10/32
+	handle @operators {
+		import uno_app
+	}
+
+	# After owner setup, uncomment the next four lines to enable visitor traffic.
+	# @visitors path_regexp visitor ^/(assistant/[0-9a-f-]{36}|assistant[.]js|assistant[.]css|assets/GeistSans[.]woff2|embed[.]js|power-flow[.]js|shop[.]js|api/live/[0-9a-f-]{36}(/(turn|contact|withdraw|handoff|welcome|shop))?)$
+	# handle @visitors {
+	# 	import uno_app
+	# }
+
+	# Optional. Enable only for scoped, authenticated MCP clients.
+	# @mcp path_regexp published ^/mcp/[0-9a-f-]{36}$
+	# handle @mcp {
+	# 	import uno_app
+	# }
+
+	# Optional. Uncomment the next three lines only for WhatsApp callbacks.
+	# handle /v1/channels/whatsapp/meta {
+	# 	import uno_app
+	# }
+
+	handle {
+		respond 403
+	}
+}

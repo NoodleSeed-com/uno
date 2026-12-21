@@ -1,0 +1,140 @@
+.power-row,
+.power-tools,
+.contact-controls,
+.power-flag,
+.contact-consent {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex-wrap: wrap;
+}
+.power-row {
+	justify-content: space-between;
+	border-top: 1px solid var(--boundary);
+	padding-top: var(--space-3);
+	margin-top: var(--space-4);
+}
+.power-copy {
+	min-width: 0;
+	flex: 1 1 150px;
+	overflow-wrap: anywhere;
+}
+.power-tools {
+	margin-top: var(--space-3);
+}
+.power-editor,
+.power-body,
+.power-question {
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+}
+.power-editor,
+.power-test {
+	margin-top: var(--space-4);
+}
+.power-question {
+	border: 1px solid var(--boundary);
+	border-radius: var(--radius-card);
+	padding: var(--space-4);
+	margin: 0;
+}
+.power-question legend,
+.power-kicker {
+	font-size: var(--text-small);
+	font-weight: var(--font-semibold);
+}
+.power-flag {
+	margin: 0;
+	cursor: pointer;
+}
+.power-flag input,
+.contact-permit {
+	width: 20px;
+	height: 20px;
+	accent-color: var(--ink);
+	flex-shrink: 0;
+}
+.power-select,
+.power-test select {
+	display: block;
+	min-width: 0;
+	width: 100%;
+	background: white;
+	border: 1px solid var(--palette-control-border);
+	border-radius: var(--radius);
+	color: inherit;
+	font: inherit;
+	padding: 10px 12px;
+	min-height: 46px;
+}
+.power-error:empty {
+	display: none;
+}
+.power-editor .power-error,
+.contact-feedback[data-error] {
+	color: var(--danger);
+}
+.power-test {
+	padding-bottom: var(--space-6);
+}
+.power-test .contact-heading {
+	margin-bottom: var(--space-4);
+}
+.contact-controls {
+	justify-content: flex-end;
+	margin-top: var(--space-3);
+}
+.power-detail,
+.power-kicker,
+.power-badge {
+	font-size: var(--text-small);
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.power-badge,
+.contact-summary {
+	border-radius: var(--radius);
+	padding: var(--space-3);
+	background: var(--surface);
+}
+.power-badge {
+	justify-self: start;
+	border-radius: var(--radius-pill);
+	padding: var(--space-1) var(--space-3);
+}
+.power-link {
+	color: var(--blue-surface);
+	overflow-wrap: anywhere;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+}
+.power-answer {
+	min-width: 0;
+}
+.contact-answer {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	margin: 0 0 var(--space-2);
+}
+.contact-label {
+	font-weight: var(--font-medium);
+	font-size: var(--text-small);
+}
+.power-body .btn {
+	justify-self: start;
+	text-align: start;
+}
+.power-editor footer {
+	position: static;
+}
+@media (max-width: 400px) {
+	.power-question {
+		padding: var(--space-3);
+	}
+	.power-tools {
+		gap: var(--space-1);
+	}
+}

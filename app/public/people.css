@@ -1,0 +1,144 @@
+.team-page {
+	max-width: 730px;
+	margin: auto;
+	padding: 26px clamp(18px, 5vw, 42px) 80px;
+}
+.team-page nav,
+.team-line {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.team-page nav {
+	margin-bottom: 52px;
+}
+.team-page nav a {
+	display: inline-flex;
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 0.9rem;
+	align-items: center;
+}
+.team-page .note {
+	margin-block: 6px;
+}
+.team-page .field,
+.team-page form .btn,
+.team-ticket .btn {
+	margin-top: 20px;
+}
+.team-ticket {
+	margin-top: 20px;
+	border-radius: var(--radius);
+	padding: 2px 18px 18px;
+	background: var(--surface);
+}
+.team-line {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--boundary);
+}
+.team-line .note {
+	margin: 0;
+}
+.team-page dialog {
+	width: min(420px, 92vw);
+	padding: 24px;
+}
+.team-page dialog .team-line {
+	border: 0;
+	margin-top: 14px;
+	padding-bottom: 0;
+}
+.team-page #status {
+	position: sticky;
+	bottom: 10px;
+	text-align: center;
+	max-width: 420px;
+	margin: 15px auto 0;
+	padding: 11px 15px;
+	background: var(--ink);
+	color: white;
+	border-radius: 20px;
+}
+.team-page #status:empty {
+	display: none;
+}
+@media (max-width: 480px) {
+	.team-page nav {
+		margin-bottom: 32px;
+	}
+	.team-page nav img {
+		width: 100px;
+	}
+	.team-line .btn {
+		min-height: 44px;
+	}
+}
+.team-person {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	flex: 1 1 145px;
+}
+.team-line .team-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+.team-page .invite-toggle:not([hidden]) {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	line-height: 1.45;
+	min-height: 44px;
+	cursor: pointer;
+}
+.team-page .invite-toggle input {
+	width: 1.15rem;
+	height: 1.15rem;
+	flex: none;
+	margin: 0;
+}
+.team-page dialog {
+	max-height: 90dvh;
+	overflow: auto;
+	overflow-wrap: anywhere;
+}
+.team-page .group > h2:not(:first-child) {
+	margin-top: 30px;
+}
+.team-page .team-line,
+.team-page h2,
+.team-page .note {
+	overflow-wrap: anywhere;
+}
+.team-page .group,
+.team-page .team-ticket {
+	min-width: 0;
+}
+@media (max-width: 650px) {
+	.team-controls {
+		width: 100%;
+	}
+}
+
+.team-page .team-role-caption {
+	display: block;
+	margin-top: 20px;
+}
+.team-role-select {
+	display: block;
+	width: 100%;
+	border: 1px solid #c5c5c5;
+	border-radius: var(--radius);
+	padding: 11px 14px;
+	background: white;
+	font: inherit;
+	color: var(--ink);
+	min-height: 46px;
+}
+.team-ticket .btn + .btn {
+	margin-inline-start: 8px;
+}
