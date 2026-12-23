@@ -35,9 +35,11 @@ Prefer a managed service? [Noodle Seed](https://www.noodleseed.com/) runs Duo in
 
 **Using a cloud server?** Follow the [DigitalOcean and Ubuntu guide](docs/cloud.md) before the first startup. It sets up a private workspace, public visitor routes, HTTPS and recovery.
 
-For a local install, use the Docker Compose plugin and OpenSSL. Open a terminal in this repository and run the following commands.
+For a local install, you’ll need Git, Docker with the Compose plugin, and OpenSSL. If you already have a checkout, open a terminal at the repository root and skip the first two commands.
 
 ```sh
+git clone https://github.com/NoodleSeed-com/uno.git
+cd uno
 ./bin/uno init
 docker compose up -d --build --wait
 ./bin/uno doctor
